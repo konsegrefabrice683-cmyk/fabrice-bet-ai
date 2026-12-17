@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FABRICE AI PRONOSTICS</title>
+<style>
+body{margin:0;background:#0b1220;color:white;font-family:Arial,sans-serif}
+header{background:#14233a;padding:22px;text-align:center}
+h1{font-size:22px;color:#55d6a2}
+main{padding:16px;max-width:700px;margin:auto}
+.card{background:#17263c;padding:16px;border-radius:12px;margin-bottom:15px}
+h2{font-size:17px;color:#55d6a2}
+p{color:#bac8dc;font-size:14px;line-height:1.5}
+button{background:#55d6a2;color:#071b14;border:0;padding:12px;border-radius:8px;font-weight:bold}
+input{width:95%;padding:12px;border-radius:8px;border:1px solid #456;background:#0b1220;color:white}
+.status{padding:12px;background:#0b1220;border-radius:8px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>FABRICE AI PRONOSTICS</h1>
+<p>Intelligence sportive et analyse des marchés</p>
+</header>
+<main>
+<div class="card">
+<h2>Tableau de bord</h2>
+<p>Statut : <strong id="status">En attente de connexion</strong></p>
+<p>Matchs disponibles : <strong id="count">0</strong></p>
+<p>Seuil de sélection : <strong>72 %</strong></p>
+</div>
+<div class="card">
+<h2>Connexion au serveur</h2>
+<input id="server" placeholder="Adresse HTTPS du serveur">
+<br><br>
+<button onclick="testServer()">Tester la connexion</button>
+<p id="result" class="status">Aucun serveur configuré.</p>
+</div>
+<div class="card">
+<h2>Marchés sportifs</h2>
+<p>1X2 · Over/Under · BTTS · Corners · Cartons · Mi-temps · Buts consécutifs · Scores exacts.</p>
+</div>
+<div class="card">
+<h2>Analyse intelligente</h2>
+<p>Les probabilités devront être calculées et vérifiées avec des données réelles. Aucune sélection automatique sans données suffisantes.</p>
+</div>
+</main>
+<script>
+async function testServer(){
+const url=document.getElementById("server").value.trim().replace(/\/+$/,"");
+if(!url){document.getElementById("result").textContent="Entre d'abord l'adresse de ton serveur.";return;}
+try{
+const r=await fetch(url+"/health");
+if(!r.ok)throw new Error("Erreur HTTP "+r.status);
+const data=await r.json();
+document.getElementById("status").textContent="Connecté";
+document.getElementById("result").textContent="Connexion réussie : "+JSON.stringify(data);
+}catch(e){
+document.getElementById("result").textContent="Connexion impossible : "+e.message;
+}
+}
+</script>
+</body>
+</html>
